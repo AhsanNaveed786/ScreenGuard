@@ -1,0 +1,17 @@
+# Viva questions and answers
+
+1. **Why separate the dashboard, backend and Android app?** The browser expresses the parent's request. FastAPI checks ownership and records it. Only the phone can apply an Android policy and report the observed result.
+2. **Why use Neon with Render?** PostgreSQL keeps accounts, commands and events independently of the backend process. A sleeping or replaced web instance can reopen the same database. Data durability still depends on database retention and backups.
+3. **What happens when FCM is delayed?** FCM sends a sync hint. While supervision runs, the phone also polls the durable queue. It can retrieve the command after reconnecting.
+4. **Why use a foreground service rather than 30-second periodic WorkManager?** Android periodic work has a 15-minute minimum and can run late. A visible service can poll more frequently. WorkManager handles deferred jobs and retries.
+5. **How does the parent know a lock succeeded?** The command starts pending, becomes sent on fetch, and ends done or failed after the phone acknowledges it. The phone checks Android's managed Lock Task state.
+6. **Why can UNBLOCK reach an internet-blocked phone?** The local VPN routes ordinary IPv4 and IPv6 traffic into a discard interface. FamilyGuard and Google Play services bypass it for backend and push connectivity.
+7. **How does call screening work offline?** The selected screening service reads its cached rules. BLOCK_LIST rejects a matching block rule. ALLOW_ONLY rejects eligible incoming numbers without a matching allow rule. OFF permits the call.
+8. **What prevents duplicate records after a retry?** The phone keeps the event UUID and occurrence time. The authenticated device and event ID identify one database entry. Notification acknowledgments also reuse the command ID.
+9. **How do parent and phone credentials differ?** Parents use expiring JWTs signed on the server. Each phone has its own random device token in encrypted storage. The database stores its digest. Unlinking invalidates that credential.
+10. **What does HTTPS protect?** It authenticates the server to the client and encrypts requests in transit. CORS controls browser access from other origins. Ownership checks at the API protect device data.
+11. **What happens if a code or phone key is lost?** The parent can rotate the recovery code. The new verifier activates after the phone synchronizes. Loss of the Android Keystore key may require local release and fresh pairing.
+12. **How can the phone user recover during an outage?** A salted offline verifier, local exit, and an outage deadline release controls. If a reboot makes elapsed time uncertain, kiosk recovery takes precedence.
+13. **Why verify owner release before kiosk testing?** Device Owner can restrict navigation and uninstall. Demonstrating release on the same test installation proves there is an exit before attempting a kiosk session.
+14. **What personal data does the project collect?** It uses account and device identity, management status, rules, commands and event outcomes. With local opt-in, a rejected caller's number and device-reported time are shared. No call audio or packet contents are retained.
+15. **Which results can you defend experimentally?** PostgreSQL/API tests verified authorization, pairing, retries, event deduplication and revocation. Local TLS tests verified certificate trust, HSTS, CORS and throttling. APK signing, OEM behavior and physical-phone enforcement still need device evidence.

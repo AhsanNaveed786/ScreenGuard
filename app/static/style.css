@@ -1,0 +1,142 @@
+:root {
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  color: #152f39;
+  background: #f4f7f6;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header {
+  background: #123941;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem max(5vw, 1rem);
+}
+header strong {
+  font-size: 1.5rem;
+}
+header button {
+  margin-left: auto;
+}
+main {
+  max-width: 960px;
+  margin: auto;
+  padding: 0 1rem 3rem;
+}
+h1 {
+  font-size: 2rem;
+}
+h2 {
+  font-size: 1.25rem;
+}
+section section,
+#auth,
+article {
+  background: white;
+  border: 1px solid #cbdad6;
+  border-radius: 12px;
+  padding: 1.2rem;
+  margin: 1rem 0;
+}
+#auth {
+  max-width: 30rem;
+  margin: 3rem auto;
+}
+label {
+  display: block;
+  margin: 0.5rem 0;
+}
+input:not([type="checkbox"]),
+select {
+  display: block;
+  max-width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #839b98;
+  border-radius: 5px;
+  font: inherit;
+}
+form {
+  margin: 1rem 0;
+}
+button {
+  cursor: pointer;
+  background: #156259;
+  color: white;
+  padding: 0.6rem 0.85rem;
+  border: 0;
+  border-radius: 6px;
+  margin: 0.2rem;
+  font: inherit;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #d38c29;
+}
+button:disabled {
+  opacity: 0.55;
+}
+fieldset {
+  border: 1px solid #b9ccc7;
+  border-radius: 5px;
+}
+output {
+  font-family: monospace;
+  font-size: 1.14rem;
+  overflow-wrap: anywhere;
+}
+#notice {
+  min-height: 1.2em;
+  color: #803524;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.55rem;
+  border-bottom: 1px solid #dce7e4;
+}
+ul {
+  padding-left: 1.4rem;
+}
+#devices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 0.75rem;
+}
+[hidden] {
+  display: none !important;
+}
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #secret,
+  #secret output,
+  #deviceName {
+    visibility: visible;
+  }
+  #deviceName {
+    position: absolute;
+    top: 0;
+  }
+  #secret {
+    position: absolute;
+    top: 5rem;
+    background: white;
+  }
+  #secret button {
+    display: none;
+  }
+}

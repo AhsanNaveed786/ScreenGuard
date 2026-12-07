@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ScreenGuard · Parent dashboard</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/dashboard.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <strong>ScreenGuard</strong><span>Parent dashboard</span
+      ><button id="logout" hidden>Sign out</button>
+    </header>
+    <main>
+      <p role="status" id="notice"></p>
+      <section id="auth">
+        <h1>Parent sign-in</h1>
+        <form id="credentials">
+          <label
+            >Email<input
+              id="email"
+              type="email"
+              autocomplete="username"
+              required /></label
+          ><label
+            >Password<input
+              id="password"
+              type="password"
+              minlength="10"
+              maxlength="72"
+              autocomplete="current-password"
+              required
+          /></label>
+          <div>
+            <button value="login">Sign in</button
+            ><button value="register">Create account</button>
+          </div>
+        </form>
+      </section>
+      <section id="home" hidden>
+        <h1>Your devices</h1>
+        <button id="pair">Generate pairing code</button>
+        <output id="pairCode"></output>
+        <div>
+          <canvas
+            id="pairQR"
+            aria-label="Six-digit pairing code QR"
+            hidden
+          ></canvas>
+        </div>
+        <div id="devices"></div>
+      </section>
+      <section id="detail" hidden>
+        <button id="back">← All devices</button>
+        <h1 id="deviceName"></h1>
+        <p id="status"></p>
+        <section>
+          <h2>Device controls</h2>
+          <div id="actions"></div>
+          <form id="modeForm">
+            <label
+              >Call mode<select id="mode">
+                <option value="off">Off</option>
+                <option value="block_list">Block listed numbers</option>
+                <option value="allow_only">Allow listed numbers only</option>
+              </select></label
+            ><button>Set call mode</button>
+          </form>
+          <form id="notifyForm">
+            <label
+              >Notification message<input
+                id="message"
+                maxlength="500"
+                required /></label
+            ><button>Send notification</button>
+          </form>
+        </section>
+        <section>
+          <h2>Device restrictions</h2>
+          <p id="reportedRestrictions"></p>
+          <form id="restrictionForm">
+            <fieldset>
+              <legend>Requested settings</legend>
+              <label
+                ><input type="checkbox" id="block_safe_boot" /> Block safe
+                boot</label
+              ><label
+                ><input type="checkbox" id="block_factory_reset" /> Block
+                factory reset</label
+              ><label
+                ><input type="checkbox" id="block_add_user" /> Block adding a
+                user</label
+              >
+            </fieldset>
+            <button>Apply restrictions</button>
+          </form>
+        </section>
+        <section>
+          <h2>Offline recovery</h2>
+          <p id="recoveryStatus"></p>
+          <button id="generate">Generate code</button>
+          <div id="secret" hidden>
+            <p>Save this code before leaving this page.</p>
+            <output id="plain"></output>
+            <div>
+              <button id="copy">Copy</button><button id="print">Print</button
+              ><button id="dismiss">Hide code</button>
+            </div>
+          </div>
+        </section>
+        <section>
+          <h2>Call rules</h2>
+          <ul id="rules"></ul>
+          <form id="ruleForm">
+            <label
+              >International phone number<input
+                id="phone"
+                type="tel"
+                pattern="\+[1-9][0-9]{6,14}"
+                required /></label
+            ><label
+              >Rule<select id="ruleType">
+                <option value="block">Block</option>
+                <option value="allow">Allow</option>
+              </select></label
+            ><button id="saveRule">Add rule</button
+            ><button type="button" id="cancelEdit" hidden>Cancel edit</button>
+          </form>
+        </section>
+        <section>
+          <h2>Command history</h2>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Command</th>
+                  <th>Status</th>
+                  <th>Queued</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody id="history"></tbody>
+            </table>
+          </div>
+        </section>
+        <section>
+          <h2>Device events</h2>
+          <ul id="events"></ul>
+        </section>
+        <button id="unlink">Unlink device</button>
+      </section>
+    </main>
+  </body>
+</html>
