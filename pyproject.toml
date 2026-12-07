@@ -9,13 +9,10 @@ requires-python = ">=3.12,<3.13"
 dynamic = ["dependencies"]
 
 [tool.setuptools]
-packages = ["app"]
+packages = []
 
 [tool.setuptools.dynamic]
 dependencies = { file = ["requirements.txt"] }
-
-[tool.setuptools.package-data]
-app = ["static/*"]
 
 [tool.fastapi]
 entrypoint = "app.main:app"
